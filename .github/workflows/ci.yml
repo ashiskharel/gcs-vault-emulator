@@ -1,0 +1,13 @@
+name: Test & Distroless Build
+on: [push, pull_request]
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27"
+      - run: go test -race -v ./...
+      - run: go vet ./...
+      - run: docker build -t gcs-vault-emulator:ci .
